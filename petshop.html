@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PataFeliz — Petshop & Veterinária</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')" style="cursor:pointer">🐾 Pata<span>Feliz</span></div>
+  <div class="nav-links">
+    <a href="#" class="nav-hide" onclick="showPage('home');scrollTo('servicos')">Serviços</a>
+    <a href="#" class="nav-hide" onclick="showPage('home');scrollTo('agendar')">Agendar</a>
+    <a href="#" class="nav-hide" onclick="showPage('home');scrollTo('meus-agendamentos')">Meus Agendamentos</a>
+    <a href="#" class="btn-adm" onclick="showPage('adm-gate')">⚙ Admin</a>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ========== PAGE: HOME ========== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="paw-divider">🐾 🐾 🐾</div>
+    <h1>Cuidado e carinho<br>para o seu <em>melhor amigo</em></h1>
+    <p>Agende banho, tosa, vacinas e muito mais de forma rápida e fácil!</p>
+    <div class="paw-divider" style="margin-top:1.2rem">🐾 🐾 🐾</div>
+    <button class="btn btn-amber" style="margin-top:.5rem" onclick="scrollTo('agendar')">Agendar agora</button>
+  </div>
+
+  <!-- SERVIÇOS DISPONÍVEIS -->
+  <div class="section" id="servicos">
+    <div class="section-title">Nossos Serviços</div>
+    <div class="section-sub">Clique em um serviço para selecioná-lo no agendamento</div>
+    <div class="services-grid" id="public-services-grid">
+      <div class="no-services">Nenhum serviço cadastrado ainda.</div>
+    </div>
+  </div>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto">
+
+  <!-- AGENDAMENTO -->
+  <div class="section" id="agendar">
+    <div class="section-title">Fazer Agendamento</div>
+    <div class="section-sub">Preencha os dados abaixo para reservar seu horário</div>
+
+    <div class="booking-box">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Seu nome *</label>
+          <input type="text" id="b-owner" placeholder="Nome do tutor">
+        </div>
+        <div class="form-group">
+          <label>Telefone *</label>
+          <input type="tel" id="b-phone" placeholder="(88) 99999-0000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome do pet *</label>
+          <input type="text" id="b-pet" placeholder="Nome do bichinho">
+        </div>
+        <div class="form-group">
+          <label>Espécie / Raça</label>
+          <input type="text" id="b-species" placeholder="Ex: Cachorro, Golden Retriever">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Serviço *</label>
+          <select id="b-service">
+            <option value="">— Selecione um serviço —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" id="b-date" min="">
+        </div>
+      </div>
+
+      <div class="form-group mb1">
+        <label>Horário disponível *</label>
+        <div class="time-grid" id="time-slots-grid">
+          <span style="color:var(--text-soft);font-size:.88rem">Selecione uma data para ver horários</span>
+        </div>
+      </div>
+
+      <div class="form-group mb1">
+        <label>Observações</label>
+        <textarea id="b-notes" rows="2" placeholder="Ex: pet nervoso, alergia a produtos, etc."></textarea>
+      </div>
+
+      <div class="flex-gap">
+        <button class="btn btn-primary" onclick="submitBooking()">🐾 Confirmar Agendamento</button>
+        <span id="b-selected-service" style="color:var(--green);font-weight:600;font-size:.9rem"></span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto">
+
+  <!-- MEUS AGENDAMENTOS -->
+  <div class="section" id="meus-agendamentos">
+    <div class="section-title">Meus Agendamentos</div>
+    <div class="section-sub">Consulte pelo seu telefone cadastrado</div>
+    <div class="flex-gap mb1">
+      <input type="tel" id="lookup-phone" placeholder="(88) 99999-0000" style="padding:.6rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-size:.93rem;outline:none;font-family:Inter,sans-serif;background:var(--bg)">
+      <button class="btn btn-outline" onclick="lookupBookings()">Buscar</button>
+    </div>
+    <div id="my-bookings-list"></div>
+  </div>
+</div>
+
+<!-- ========== PAGE: ADM GATE ========== -->
+<div class="page" id="page-adm-gate">
+  <div class="login-box">
+    <div class="lock">🔒</div>
+    <h2>Área Administrativa</h2>
+    <p>Acesso restrito ao responsável pelo petshop</p>
+    <div class="form-group" style="text-align:left;margin-bottom:.8rem">
+      <label>Usuário</label>
+      <input type="text" id="adm-user" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="form-group" style="text-align:left">
+      <label>Senha</label>
+      <input type="password" id="adm-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginAdm()">
+    </div>
+    <div class="error-msg" id="login-error"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:1.2rem" onclick="loginAdm()">Entrar</button>
+    <p style="font-size:.78rem;color:var(--text-soft);margin-top:1rem">Usuário: <b>admin</b> | Senha: <b>petshop123</b></p>
+  </div>
+</div>
+
+<!-- ========== PAGE: ADM PANEL ========== -->
+<div class="page" id="page-adm">
+  <div class="adm-layout">
+    <div class="adm-header-mobile">
+      <button class="adm-menu-toggle" onclick="toggleAdmSidebar()">☰ Menu</button>
+      <div class="adm-title">PataFeliz Admin</div>
+    </div>
+    <div class="adm-sidebar">
+      <div class="adm-brand">🐾 PataFeliz ADM</div>
+      <nav class="adm-nav" id="adm-nav">
+        <a onclick="admTab('dash')" class="active">📊 Dashboard</a>
+        <a onclick="admTab('agendamentos')">📅 Agendamentos</a>
+        <a onclick="admTab('servicos')">✂️ Serviços</a>
+        <a onclick="admTab('horarios')">🕐 Horários</a>
+        <a onclick="admTab('config')">⚙️ Configurações</a>
+        <a onclick="logoutAdm()" style="margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:.75rem">🚪 Sair</a>
+      </nav>
+    </div>
+    <div class="adm-content" id="adm-content"></div>
+  </div>
+</div>
+
+<!-- MODAL GENÉRICO -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/script.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
